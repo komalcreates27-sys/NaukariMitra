@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173B70">
+<title>NaukariMitra - Jobs in Your Language</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fc;color:#17233c}
+header{background:#173B70;color:white;padding:25px 15px;text-align:center}
+header h1{font-size:29px;margin-bottom:9px}
+header p{font-size:15px}
+.language{background:white;padding:17px;text-align:center}
+select,input,button{padding:13px;border-radius:8px;border:1px solid #ccd5e2;font-size:15px}
+.language select{width:95%;max-width:340px}
+.container{max-width:720px;margin:auto;padding:18px}
+h2{color:#173B70;margin:20px 0 14px;font-size:21px}
+.search-box{display:flex;flex-direction:column;gap:10px}
+.search-box input{width:100%}
+button{background:#1769d2;color:white;border:0;cursor:pointer}
+button:active{opacity:.7}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.category{background:white;color:#173B70;border:1px solid #dce5f1;padding:17px 7px;border-radius:10px;font-weight:bold}
+.category.active{background:#173B70;color:white}
+.job{background:white;padding:17px;border-radius:12px;margin:13px 0;border:1px solid #e0e7f0}
+.job h3{color:#173B70;margin-bottom:10px}
+.job p{margin:8px 0;font-size:14px}
+.apply{display:inline-block;margin-top:12px;text-decoration:none;background:#1769d2;color:white;padding:11px 16px;border-radius:7px}
+.note{font-size:12px;color:#66758a;margin:12px 0}
+#result{margin:12px 0;color:#173B70;font-weight:bold}
+footer{text-align:center;padding:23px;background:#173B70;color:white;margin-top:25px;line-height:1.8}
+@media(min-width:600px){.search-box{flex-direction:row}.search-box input{flex:1}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NaukariMitra ❤️</h1>
+<p id="tagline">तुमच्या भाषेत नोकरी शोधा!</p>
+</header>
+
+<div class="language">
+<select id="language" onchange="changeLanguage()">
+<option value="mr">मराठी</option>
+<option value="hi">हिंदी</option>
+<option value="en">English</option>
+<option value="as">অসমীয়া</option>
+<option value="bn">বাংলা</option>
+<option value="brx">बड़ो</option>
+<option value="doi">डोगरी</option>
+<option value="gu">ગુજરાતી</option>
+<option value="kn">ಕನ್ನಡ</option>
+<option value="ks">कॉशुर</option>
+<option value="kok">कोंकणी</option>
+<option value="mai">मैथिली</option>
+<option value="ml">മലയാളം</option>
+<option value="mni">মৈতৈলোন্</option>
+<option value="ne">नेपाली</option>
+<option value="or">ଓଡ଼ିଆ</option>
+<option value="pa">ਪੰਜਾਬੀ</option>
+<option value="sa">संस्कृतम्</option>
+<option value="sat">ᱥᱟᱱᱛᱟᱲᱤ</option>
+<option value="sd">سنڌي</option>
+<option value="ta">தமிழ்</option>
+<option value="te">తెలుగు</option>
+<option value="ur">اردو</option>
+</select>
+</div>
+
+<div class="container">
+
+<h2 id="welcome">तुमची नोकरी शोधा</h2>
+
+<div class="search-box">
+<input id="search" type="search" placeholder="नोकरी किंवा शहर शोधा...">
+<button id="searchBtn" onclick="searchJobs()">नोकरी शोधा</button>
+</div>
+
+<h2 id="categoryTitle">नोकरीचे प्रकार</h2>
+
+<div class="categories">
+<button class="category active" data-filter="all" onclick="filterJobs('all',this)">🔎 <span id="allText">सर्व नोकऱ्या</span></button>
+<button class="category" data-filter="work" onclick="filterJobs('work',this)">🏠 <span id="workText">घरून काम</span></button>
+<button class="category" data-filter="women" onclick="filterJobs('women',this)">👩 <span id="womenText">महिलांसाठी</span></button>
+<button class="category" data-filter="office" onclick="filterJobs('office',this)">💼 <span id="officeText">ऑफिस जॉब</span></button>
+</div>
+
+<h2 id="jobTitle">नोकरीच्या संधी</h2>
+<p class="note" id="disclaimer">खालील कार्ड्स नोकरीच्या प्रकारांची उदाहरणे आहेत. या निश्चित उपलब्ध नोकऱ्या नाहीत.</p>
+
+<div id="result" aria-live="polite"></div>
+
+<div id="jobs">
+
+<div class="job" data-type="office" data-search="office assistant office nagpur clerk computer 12th graduate">
+<h3>Office Assistant</h3>
+<p class="location">📍 Location: Nagpur</p>
+<p class="qualification">🎓 Qualification: 12th Pass / Graduate</p>
+<p class="salary">💰 Salary: Depends on employer</p>
+<p class="type">💼 Type: Office Job</p>
+<a class="apply" href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Find Jobs ↗</a>
+</div>
+
+<div class="job" data-type="work" data-search="work from home remote online computer data entry">
+<h3>Work From Home Opportunities</h3>
+<p class="location">🏠 Location: Remote</p>
+<p class="qualification">🎓 Qualification: Basic Computer Knowledge</p>
+<p class="salary">💰 Salary: Depends on employer</p>
+<p class="type">🏠 Type: Work From Home</p>
+<a class="apply" href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Find Jobs ↗</a>
+</div>
+
+<div class="job" data-type="women" data-search="women female jobs women opportunities office remote">
+<h3>Women Job Opportunities</h3>
+<p class="location">📍 Location: All India</p>
+<p class="qualification">🎓 Qualification: Depends on job</p>
+<p class="salary">💰 Salary: Depends on employer</p>
+<p class="type">👩 Type: Women Opportunities</p>
+<a class="apply" href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Find Jobs ↗</a>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>❤️ NaukariMitra</p>
+<p id="footerTag">तुमची भाषा, तुमची नोकरी!</p>
+<p>© 2026 NaukariMitra</p>
+</footer>
+
+<script>
+const translations = {
+mr:{
+tag:"तुमच्या भाषेत नोकरी शोधा!",welcome:"तुमची नोकरी शोधा",placeholder:"नोकरी किंवा शहर शोधा...",search:"नोकरी शोधा",categories:"नोकरीचे प्रकार",all:"सर्व नोकऱ्या",work:"घरून काम",women:"महिलांसाठी",office:"ऑफिस जॉब",jobs:"नोकरीच्या संधी",location:"ठिकाण",qualification:"शिक्षण",salary:"पगार",type:"प्रकार",find:"नोकऱ्या शोधा ↗",footer:"तुमची भाषा, तुमची नोकरी!",note:"खालील कार्ड्स नोकरीच्या प्रकारांची उदाहरणे आहेत. या निश्चित उपलब्ध नोकऱ्या नाहीत.",no:"नोकरी सापडली नाही. दुसरा शब्द वापरून पाहा.",officeName:"ऑफिस सहाय्यक",workName:"घरून कामाच्या संधी",womenName:"महिलांसाठी नोकरीच्या संधी",remote:"घरून",officeType:"ऑफिस नोकरी",workType:"घरून काम",womenType:"महिलांसाठी संधी",allIndia:"संपूर्ण भारत",basic:"मूलभूत संगणक ज्ञान",depends:"नियोक्त्यावर अवलंबून",nagpur:"नागपूर",education:"बारावी / पदवीधर",dependsJob:"नोकरीनुसार"},
+hi:{
+tag:"अपनी भाषा में नौकरी खोजें!",welcome:"अपनी नौकरी खोजें",placeholder:"नौकरी या शहर खोजें...",search:"नौकरी खोजें",categories:"नौकरी के प्रकार",all:"सभी नौकरियां",work:"घर से काम",women:"महिलाओं के लिए",office:"ऑफिस जॉब",jobs:"नौकरी के अवसर",location:"स्थान",qualification:"योग्यता",salary:"वेतन",type:"प्रकार",find:"नौकरियां खोजें ↗",footer:"आपकी भाषा, आपकी नौकरी!",note:"ये नौकरी के प्रकारों के उदाहरण हैं, निश्चित उपलब्ध नौकरियां नहीं।",no:"नौकरी नहीं मिली। दूसरा शब्द आजमाएं।",officeName:"ऑफिस सहायक",workName:"घर से काम के अवसर",womenName:"महिलाओं के लिए नौकरी",remote:"रिमोट",officeType:"ऑफिस नौकरी",workType:"घर से काम",womenType:"महिलाओं के अवसर",allIndia:"पूरा भारत",basic:"बुनियादी कंप्यूटर ज्ञान",depends:"नियोक्ता पर निर्भर",nagpur:"नागपुर",education:"12वीं पास / स्नातक",dependsJob:"नौकरी के अनुसार"},
+en:{
+tag:"Find jobs in your language!",welcome:"Find Your Job",placeholder:"Search job or city...",search:"Find Job",categories:"Job Categories",all:"All Jobs",work:"Work From Home",women:"For Women",office:"Office Jobs",jobs:"Job Opportunities",location:"Location",qualification:"Qualification",salary:"Salary",type:"Type",find:"Find Jobs ↗",footer:"Your Language, Your Job!",note:"These cards are examples of job categories, not confirmed vacancies.",no:"No jobs found. Try another keyword.",officeName:"Office Assistant",workName:"Work From Home Opportunities",womenName:"Women Job Opportunities",remote:"Remote",officeType:"Office Job",workType:"Work From Home",womenType:"Women Opportunities",allIndia:"All India",basic:"Basic Computer Knowledge",depends:"Depends on employer",nagpur:"Nagpur",education:"12th Pass / Graduate",dependsJob:"Depends on job"},
+gu:{
+tag:"તમારી ભાષામાં નોકરી શોધો!",welcome:"તમારી નોકરી શોધો",placeholder:"નોકરી અથવા શહેર શોધો...",search:"નોકરી શોધો",categories:"નોકરીના પ્રકાર",all:"બધી નોકરીઓ",work:"ઘરેથી કામ",women:"મહિલાઓ માટે",office:"ઓફિસ નોકરી",jobs:"નોકરીની તકો",location:"સ્થળ",qualification:"લાયકાત",salary:"પગાર",type:"પ્રકાર",find:"નોકરી શોધો ↗",footer:"તમારી ભાષા, તમારી નોકરી!",note:"આ નોકરીના પ્રકારોનાં ઉદાહરણો છે, ખાતરીપૂર્વક ઉપલબ્ધ નોકરીઓ નથી.",no:"નોકરી મળી નથી. બીજો શબ્દ અજમાવો.",officeName:"ઓફિસ સહાયક",workName:"ઘરેથી કામની તકો",womenName:"મહિલાઓ માટે નોકરી",remote:"રિમોટ",officeType:"ઓફિસ નોકરી",workType:"ઘરેથી કામ",womenType:"મહિલાઓ માટેની તકો",allIndia:"આખું ભારત",basic:"મૂળભૂત કમ્પ્યુટર જ્ઞાન",depends:"નોકરીદાતા પર આધારિત",nagpur:"નાગપુર",education:"ધોરણ 12 / સ્નાતક",dependsJob:"નોકરી પ્રમાણે"},
+bn:{
+tag:"আপনার ভাষায় চাকরি খুঁজুন!",welcome:"আপনার চাকরি খুঁজুন",placeholder:"চাকরি বা শহর খুঁজুন...",search:"চাকরি খুঁজুন",categories:"চাকরির ধরন",all:"সব চাকরি",work:"বাড়ি থেকে কাজ",women:"মহিলাদের জন্য",office:"অফিসের কাজ",jobs:"চাকরির সুযোগ",location:"স্থান",qualification:"যোগ্যতা",salary:"বেতন",type:"ধরন",find:"চাকরি খুঁজুন ↗",footer:"আপনার ভাষা, আপনার চাকরি!",note:"এগুলি চাকরির ধরনের উদাহরণ, নিশ্চিত শূন্যপদ নয়।",no:"চাকরি পাওয়া যায়নি। অন্য শব্দ চেষ্টা করুন।",officeName:"অফিস সহকারী",workName:"বাড়ি থেকে কাজের সুযোগ",womenName:"মহিলাদের চাকরির সুযোগ",remote:"দূরবর্তী",officeType:"অফিসের কাজ",workType:"বাড়ি থেকে কাজ",womenType:"মহিলাদের সুযোগ",allIndia:"সমগ্র ভারত",basic:"প্রাথমিক কম্পিউটার জ্ঞান",depends:"নিয়োগকর্তার উপর নির্ভরশীল",nagpur:"নাগপুর",education:"দ্বাদশ শ্রেণি / স্নাতক",dependsJob:"কাজ অনুযায়ী"},
+ta:{
+tag:"உங்கள் மொழியில் வேலை தேடுங்கள்!",welcome:"உங்கள் வேலையைத் தேடுங்கள்",placeholder:"வேலை அல்லது நகரத்தைத் தேடுங்கள்...",search:"வேலை தேடு",categories:"வேலை வகைகள்",all:"அனைத்து வேலைகள்",work:"வீட்டிலிருந்து வேலை",women:"பெண்களுக்கான வேலை",office:"அலுவலக வேலை",jobs:"வேலை வாய்ப்புகள்",location:"இடம்",qualification:"கல்வித் தகுதி",salary:"சம்பளம்",type:"வகை",find:"வேலை தேடு ↗",footer:"உங்கள் மொழி, உங்கள் வேலை!",note:"இவை வேலை வகைகளுக்கான எடுத்துக்காட்டுகள்; உறுதிப்படுத்தப்பட்ட காலியிடங்கள் அல்ல.",no:"வேலை கிடைக்கவில்லை. வேறு சொல்லை முயற்சிக்கவும்.",officeName:"அலுவலக உதவியாளர்",workName:"வீட்டிலிருந்து வேலை வாய்ப்புகள்",womenName:"பெண்களுக்கான வேலை வாய்ப்புகள்",remote:"தொலைநிலை",officeType:"அலுவலக வேலை",workType:"வீட்டிலிருந்து வேலை",womenType:"பெண்களுக்கான வாய்ப்புகள்",allIndia:"இந்தியா முழுவதும்",basic:"அடிப்படை கணினி அறிவு",depends:"முதலாளியைப் பொறுத்தது",nagpur:"நாக்பூர்",education:"12ஆம் வகுப்பு / பட்டதாரி",dependsJob:"வேலையைப் பொறுத்தது"},
+te:{
+tag:"మీ భాషలో ఉద్యోగం వెతకండి!",welcome:"మీ ఉద్యోగాన్ని వెతకండి",placeholder:"ఉద్యోగం లేదా నగరాన్ని వెతకండి...",search:"ఉద్యోగం వెతకండి",categories:"ఉద్యోగ రకాలు",all:"అన్ని ఉద్యోగాలు",work:"ఇంటి నుండి పని",women:"మహిళల కోసం",office:"ఆఫీస్ ఉద్యోగాలు",jobs:"ఉద్యోగ అవకాశాలు",location:"ప్రదేశం",qualification:"అర్హత",salary:"జీతం",type:"రకం",find:"ఉద్యోగాలు వెతకండి ↗",footer:"మీ భాష, మీ ఉద్యోగం!",note:"ఇవి ఉద్యోగ రకాల ఉదాహరణలు మాత్రమే; నిర్ధారించిన ఖాళీలు కావు.",no:"ఉద్యోగం కనబడలేదు. మరో పదాన్ని ప్రయత్నించండి.",officeName:"ఆఫీస్ సహాయకుడు",workName:"ఇంటి నుండి పని అవకాశాలు",womenName:"మహిళల ఉద్యోగ అవకాశాలు",remote:"రిమోట్",officeType:"ఆఫీస్ ఉద్యోగం",workType:"ఇంటి నుండి పని",womenType:"మహిళల అవకాశాలు",allIndia:"భారతదేశం అంతటా",basic:"ప్రాథమిక కంప్యూటర్ పరిజ్ఞానం",depends:"యజమానిపై ఆధారపడి ఉంటుంది",nagpur:"నాగ్‌పూర్",education:"12వ తరగతి / గ్రాడ్యుయేట్",dependsJob:"ఉద్యోగాన్ని బట్టి"},
+kn:{
+tag:"ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಉದ್ಯೋಗ ಹುಡುಕಿ!",welcome:"ನಿಮ್ಮ ಉದ್ಯೋಗ ಹುಡುಕಿ",placeholder:"ಉದ್ಯೋಗ ಅಥವಾ ನಗರ ಹುಡುಕಿ...",search:"ಉದ್ಯೋಗ ಹುಡುಕಿ",categories:"ಉದ್ಯೋಗದ ವಿಧಗಳು",all:"ಎಲ್ಲಾ ಉದ್ಯೋಗಗಳು",work:"ಮನೆಯಿಂದ ಕೆಲಸ",women:"ಮಹಿಳೆಯರಿಗೆ",office:"ಕಚೇರಿ ಉದ್ಯೋಗಗಳು",jobs:"ಉದ್ಯೋಗಾವಕಾಶಗಳು",location:"ಸ್ಥಳ",qualification:"ಅರ್ಹತೆ",salary:"ಸಂಬಳ",type:"ವಿಧ",find:"ಉದ್ಯೋಗ ಹುಡುಕಿ ↗",footer:"ನಿಮ್ಮ ಭಾಷೆ, ನಿಮ್ಮ ಉದ್ಯೋಗ!",note:"ಇವು ಉದ್ಯೋಗದ ವಿಧಗಳ ಉದಾಹರಣೆಗಳು; ಖಚಿತ ಖಾಲಿ ಹುದ್ದೆಗಳಲ್ಲ.",no:"ಉದ್ಯೋಗ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ.",officeName:"ಕಚೇರಿ ಸಹಾಯಕ",workName:"ಮನೆಯಿಂದ ಕೆಲಸದ ಅವಕಾಶಗಳು",womenName:"ಮಹಿಳೆಯರ ಉದ್ಯೋಗಾವಕಾಶಗಳು",remote:"ದೂರಸ್ಥ",officeType:"ಕಚೇರಿ ಕೆಲಸ",workType:"ಮನೆಯಿಂದ ಕೆಲಸ",womenType:"ಮಹಿಳೆಯರ ಅವಕಾಶಗಳು",allIndia:"ಭಾರತದಾದ್ಯಂತ",basic:"ಮೂಲ ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ",depends:"ಉದ್ಯೋಗದಾತರನ್ನು ಅವಲಂಬಿಸಿದೆ",nagpur:"ನಾಗಪುರ",education:"12ನೇ ತರಗತಿ / ಪದವೀಧರ",dependsJob:"ಕೆಲಸವನ್ನು ಅವಲಂಬಿಸಿದೆ"},
+ml:{
+tag:"നിങ്ങളുടെ ഭാഷയിൽ ജോലി കണ്ടെത്തൂ!",welcome:"നിങ്ങളുടെ ജോലി കണ്ടെത്തൂ",placeholder:"ജോലിയോ നഗരമോ തിരയൂ...",search:"ജോലി തിരയുക",categories:"ജോലിയുടെ വിഭാഗങ്ങൾ",all:"എല്ലാ ജോലികളും",work:"വീട്ടിലിരുന്ന് ജോലി",women:"സ്ത്രീകൾക്കായി",office:"ഓഫീസ് ജോലികൾ",jobs:"തൊഴിൽ അവസരങ്ങൾ",location:"സ്ഥലം",qualification:"യോഗ്യത",salary:"ശമ്പളം",type:"തരം",find:"ജോലികൾ തിരയുക ↗",footer:"നിങ്ങളുടെ ഭാഷ, നിങ്ങളുടെ ജോലി!",note:"ഇവ തൊഴിൽ വിഭാഗങ്ങളുടെ ഉദാഹരണങ്ങളാണ്; സ്ഥിരീകരിച്ച ഒഴിവുകളല്ല.",no:"ജോലി കണ്ടെത്താനായില്ല. മറ്റൊരു വാക്ക് പരീക്ഷിക്കുക.",officeName:"ഓഫീസ് അസിസ്റ്റന്റ്",workName:"വീട്ടിലിരുന്ന് ജോലി അവസരങ്ങൾ",womenName:"സ്ത്രീകൾക്കുള്ള തൊഴിൽ അവസരങ്ങൾ",remote:"റിമോട്ട്",officeType:"ഓഫീസ് ജോലി",workType:"വീട്ടിലിരുന്ന് ജോലി",womenType:"സ്ത്രീകൾക്കുള്ള അവസരങ്ങൾ",allIndia:"ഇന്ത്യയിലുടനീളം",basic:"അടിസ്ഥാന കമ്പ്യൂട്ടർ പരിജ്ഞാനം",depends:"തൊഴിലുടമയെ ആശ്രയിച്ചിരിക്കുന്നു",nagpur:"നാഗ്പൂർ",education:"പന്ത്രണ്ടാം ക്ലാസ് / ബിരുദം",dependsJob:"ജോലിയെ ആശ്രയിച്ച്"},
+pa:{
+tag:"ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਨੌਕਰੀ ਲੱਭੋ!",welcome:"ਆਪਣੀ ਨੌਕਰੀ ਲੱਭੋ",placeholder:"ਨੌਕਰੀ ਜਾਂ ਸ਼ਹਿਰ ਲੱਭੋ...",search:"ਨੌਕਰੀ ਲੱਭੋ",categories:"ਨੌਕਰੀ ਦੀਆਂ ਕਿਸਮਾਂ",all:"ਸਾਰੀਆਂ ਨੌਕਰੀਆਂ",work:"ਘਰ ਤੋਂ ਕੰਮ",women:"ਔਰਤਾਂ ਲਈ",office:"ਦਫ਼ਤਰ ਦੀਆਂ ਨੌਕਰੀਆਂ",jobs:"ਨੌਕਰੀ ਦੇ ਮੌਕੇ",location:"ਸਥਾਨ",qualification:"ਯੋਗਤਾ",salary:"ਤਨਖਾਹ",type:"ਕਿਸਮ",find:"ਨੌਕਰੀਆਂ ਲੱਭੋ ↗",footer:"ਤੁਹਾਡੀ ਭਾਸ਼ਾ, ਤੁਹਾਡੀ ਨੌਕਰੀ!",note:"ਇਹ ਨੌਕਰੀਆਂ ਦੀਆਂ ਕਿਸਮਾਂ ਦੀਆਂ ਉਦਾਹਰਣਾਂ ਹਨ, ਪੱਕੀਆਂ ਖਾਲੀ ਅਸਾਮੀਆਂ ਨਹੀਂ।",no:"ਨੌਕਰੀ ਨਹੀਂ ਮਿਲੀ। ਹੋਰ ਸ਼ਬਦ ਅਜ਼ਮਾਓ।",officeName:"ਦਫ਼ਤਰ ਸਹਾਇਕ",workName:"ਘਰ ਤੋਂ ਕੰਮ ਦੇ ਮੌਕੇ",womenName:"ਔਰਤਾਂ ਲਈ ਨੌਕਰੀ ਦੇ ਮੌਕੇ",remote:"ਰਿਮੋਟ",officeType:"ਦਫ਼ਤਰ ਦੀ ਨੌਕਰੀ",workType:"ਘਰ ਤੋਂ ਕੰਮ",womenType:"ਔਰਤਾਂ ਲਈ ਮੌਕੇ",allIndia:"ਸਾਰਾ ਭਾਰਤ",basic:"ਮੁੱਢਲਾ ਕੰਪਿਊਟਰ ਗਿਆਨ",depends:"ਰੁਜ਼ਗਾਰਦਾਤਾ 'ਤੇ ਨਿਰਭਰ",nagpur:"ਨਾਗਪੁਰ",education:"12ਵੀਂ ਪਾਸ / ਗ੍ਰੈਜੂਏਟ",dependsJob:"ਨੌਕਰੀ ਅਨੁਸਾਰ"}
+};
+
+// Other scheduled languages are included in the selector.
+// They use English as a fallback until their complete translations are added.
+const supported = ["mr","hi","en","gu","bn","ta","te","kn","ml","pa"];
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+const t=translations[lang]||translations.en;
+
+document.documentElement.lang=lang;
+
+const set=(id,value)=>{
+document.getElementById(id).textContent=value;
+};
+
+set("tagline",t.tag);
+set("welcome",t.welcome);
+set("searchBtn",t.search);
+set("categoryTitle",t.categories);
+set("allText",t.all);
+set("workText",t.work);
+set("womenText",t.women);
+set("officeText",t.office);
+set("jobTitle",t.jobs);
+set("footerTag",t.footer);
+set("disclaimer",t.note);
+document.getElementById("search").placeholder=t.placeholder;
+
+document.querySelectorAll(".job").forEach(job=>{
+const type=job.dataset.type;
+const title=type==="office"?t.officeName:type==="work"?t.workName:t.womenName;
+const location=type==="office"?t.nagpur:type==="work"?t.remote:t.allIndia;
+const qualification=type==="office"?t.education:type==="work"?t.basic:t.dependsJob;
+const jobType=type==="office"?t.officeType:type==="work"?t.workType:t.womenType;
+
+job.querySelector("h3").textContent=title;
+job.querySelector(".location").textContent="📍 "+t.location+": "+location;
+job.querySelector(".qualification").textContent="🎓 "+t.qualification+": "+qualification;
+job.querySelector(".salary").textContent="💰 "+t.salary+": "+t.depends;
+job.querySelector(".type").textContent="💼 "+t.type+": "+jobType;
+job.querySelector(".apply").textContent=t.find;
+});
+}
+
+function filterJobs(type,button){
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+
+let count=0;
+document.querySelectorAll(".job").forEach(job=>{
+const show=type==="all"||job.dataset.type===type;
+job.style.display=show?"block":"none";
+if(show)count++;
+});
+document.getElementById("result").textContent=count;
+}
+
+function searchJobs(){
+const query=document.getElementById("search").value.trim().toLocaleLowerCase();
+let count=0;
+
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+
+document.querySelectorAll(".job").forEach(job=>{
+const text=(job.innerText+" "+job.dataset.search).toLocaleLowerCase();
+const show=!query||text.includes(query);
+job.style.display=show?"block":"none";
+if(show)count++;
+});
+
+const t=translations[document.getElementById("language").value]||translations.en;
+document.getElementById("result").textContent=count===0?t.no:count+"";
+}
+
+document.getElementById("search").addEventListener("keydown",e=>{
+if(e.key==="Enter")searchJobs();
+});
+
+changeLanguage();
+</script>
+
+</body>
+</html>
